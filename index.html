@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Family Surprise</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      background: linear-gradient(to right, #fdfbfb, #ebedee);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    header {
+      margin-top: 50px;
+      text-align: center;
+    }
+
+    header img {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      border: 4px solid #ff9800;
+      object-fit: cover;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+      transition: transform 0.4s, box-shadow 0.4s;
+    }
+
+    header img:hover {
+      transform: scale(1.1) rotate(-2deg);
+      box-shadow: 0 15px 25px rgba(0,0,0,0.3);
+    }
+
+    header h1 {
+      margin-top: 15px;
+      font-size: 32px;
+      color: #ff5722;
+    }
+
+    #revealButton {
+      margin-top: 30px;
+      padding: 12px 30px;
+      font-size: 18px;
+      font-weight: 600;
+      background: linear-gradient(90deg, #ff9966, #ff5e62);
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    #revealButton:hover {
+      transform: scale(1.05);
+      box-shadow: 0 12px 20px rgba(0,0,0,0.3);
+    }
+
+    #familyPhotoContainer {
+      margin-top: 50px;
+      width: 80%;
+      max-width: 700px;
+      opacity: 0;
+      transform: scale(0.8);
+      transition: opacity 1s ease, transform 1s ease;
+      text-align: center;
+    }
+
+    #familyPhotoContainer.show {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    #familyPhotoContainer img {
+      width: 100%;
+      border-radius: 20px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+    }
+
+    .message {
+      margin-top: 20px;
+      font-size: 20px;
+      color: #555;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 1s ease, transform 1s ease;
+    }
+
+    .message.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    footer {
+      margin-top: auto;
+      padding: 20px 0;
+      width: 100%;
+      text-align: center;
+      background: #ffcc80;
+      font-weight: 600;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <img src="parents_photo.jpg" alt="Parents Photo">
+    <h1>Click Below to Reveal Our Family ❤️</h1>
+    <button id="revealButton"> Click to see your surprise</button>
+  </header>
+
+  <div id="familyPhotoContainer">
+    <img src="WhatsApp Image 2026-02-02 at 19.23.08.jpeg" alt="Family Photo">
+    <p class="message" id="messageText">Family is everything 💖</p>
+  </div>
+
+  <footer>
+    Made with ❤️ for our amazing family
+  </footer>
+
+  <script>
+    const revealButton = document.getElementById('revealButton');
+    const familyContainer = document.getElementById('familyPhotoContainer');
+    const message = document.getElementById('messageText');
+
+    revealButton.addEventListener('click', () => {
+      familyContainer.classList.add('show');
+      setTimeout(() => {
+        message.classList.add('show');
+      }, 800); // Message appears after photo animation
+      revealButton.style.display = 'none'; // Hide button after click
+    });
+  </script>
+
+</body>
+</html>
